@@ -21,8 +21,8 @@ const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
 const styles = {
   container: { fontFamily: "'Inter', sans-serif", color: '#1f2937', lineHeight: 1.6, overflowX: 'hidden' },
   header: { position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000, background: 'rgba(255, 255, 255, 0.95)', backdropFilter: 'blur(10px)', borderBottom: '1px solid #e5e7eb' },
-  nav: { maxWidth: '1200px', margin: '0 auto', padding: '1rem 2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
-  logo: { height: '40px', width: 'auto' },
+  nav: { maxWidth: '1200px', margin: '0 auto', padding: '0.75rem 2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
+  logo: { height: '100px', width: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center' },
   logoText: { fontSize: '1.75rem', fontWeight: '800', background: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' },
   footerLogo: { height: '50px', width: 'auto', marginBottom: '1rem' },
   navLinks: { display: 'flex', gap: '2rem', alignItems: 'center' },
@@ -68,7 +68,7 @@ const styles = {
   formSelect: { width: '100%', padding: '0.875rem 1rem', borderRadius: '10px', border: '2px solid #e5e7eb', fontSize: '1rem', background: 'white', cursor: 'pointer', outline: 'none' },
   formTextarea: { width: '100%', padding: '0.875rem 1rem', borderRadius: '10px', border: '2px solid #e5e7eb', fontSize: '1rem', minHeight: '150px', resize: 'vertical', outline: 'none', fontFamily: 'inherit' },
   submitBtn: { width: '100%', background: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)', color: 'white', padding: '1rem 2rem', borderRadius: '10px', fontWeight: '600', fontSize: '1rem', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' },
-  footer: { background: '#0f172a', color: 'white', padding: '4rem 2rem 2rem' },
+  footer: { background: '#0f172a', color: 'white', padding: '3rem 2rem 1.5rem' },
   footerContent: { maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: '3rem' },
   footerBrand: { maxWidth: '300px' },
   footerLogo: { fontSize: '1.75rem', fontWeight: '800', background: 'linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '1rem' },
@@ -101,7 +101,7 @@ function Header() {
   return (
     <header style={{...styles.header, ...(scrolled ? { boxShadow: '0 4px 20px rgba(0,0,0,0.08)' } : {})}}>
       <nav style={styles.nav}>
-        <div style={styles.logo}><Link to="/"><img src="/Bobtis Logo.png" alt="bobtis" style={{ height: '50px', width: 'auto' }} /></Link></div>
+        <div style={styles.logo}><Link to="/"><img src="/Bobtis Logo.png" alt="bobtis" style={{ height: '100px', width: 'auto' }} /></Link></div>
         <div style={styles.navLinks}>
           <a href="/" style={{...styles.navLink, color: '#4b5563'}}>Home</a>
           <a href="/#services" style={{...styles.navLink, color: '#4b5563'}}>Services</a>
@@ -541,7 +541,7 @@ function Footer() {
   return (
     <footer style={styles.footer}>
       <div style={styles.footerContent}>
-        <div style={styles.footerBrand}><img src="/Bobtis Logo.png" alt="bobtis" style={{ height: '70px', width: 'auto', marginBottom: '1rem' }} /><p style={styles.footerDesc}>Your trusted partner for custom software solutions.</p></div>
+        <div style={styles.footerBrand}><img src="/Bobtis Logo.png" alt="bobtis" style={{ height: '90px', width: 'auto', marginBottom: '1rem' }} /><p style={styles.footerDesc}>Your trusted partner for custom software solutions.</p></div>
         <div><h4 style={styles.footerTitle}>Services</h4><ul style={styles.footerLinks}><li><a style={styles.footerLink}>Web Development</a></li><li><a style={styles.footerLink}>Mobile Apps</a></li><li><a style={styles.footerLink}>E-commerce</a></li><li><a style={styles.footerLink}>Cloud Solutions</a></li></ul></div>
         <div><h4 style={styles.footerTitle}>Company</h4><ul style={styles.footerLinks}><li><Link to="/about" style={styles.footerLink}>About Us</Link></li><li><Link to="/contact-page" style={styles.footerLink}>Contact</Link></li></ul></div>
         <div><h4 style={styles.footerTitle}>Legal</h4><ul style={styles.footerLinks}><li><Link to="/privacy" style={styles.footerLink}>Privacy Policy</Link></li><li><Link to="/terms" style={styles.footerLink}>Terms of Service</Link></li><li><Link to="/cookies" style={styles.footerLink}>Cookie Policy</Link></li></ul></div>

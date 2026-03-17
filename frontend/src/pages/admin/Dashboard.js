@@ -222,7 +222,7 @@ function Dashboard({ onLogout }) {
   return (
     <div style={styles.container}>
       <header style={styles.header}>
-        <div style={styles.logo}><img src="/Bobtis Logo.png" alt="bobtis" style={{ height: '45px', width: 'auto' }} /><span>Admin</span></div>
+        <div style={styles.logo}><img src="/Bobtis Logo.png" alt="bobtis" style={{ height: '90px', width: 'auto' }} /><span>Admin</span></div>
         <nav style={styles.nav}>
           {['dashboard', 'contacts', 'transactions'].map(p => (
             <button key={p} style={{...styles.navLink, ...(activePage === p ? styles.navLinkActive : {})}} onClick={() => setActivePage(p)}>{p.charAt(0).toUpperCase() + p.slice(1)}</button>

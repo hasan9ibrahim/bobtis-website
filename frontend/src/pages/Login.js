@@ -144,7 +144,7 @@ function Login({ onLogin }) {
       >
         <div style={styles.card}>
           <div style={styles.logo}>
-            <img src="/Bobtis Logo.png" alt="bobtis" style={{ height: '80px', width: 'auto' }} />
+            <img src="/Bobtis Logo.png" alt="bobtis" style={{ height: '160px', width: 'auto' }} />
           </div>
           
           <h1 style={styles.title}>Admin Portal</h1>
