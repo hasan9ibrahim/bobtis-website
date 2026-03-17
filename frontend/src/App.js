@@ -221,8 +221,220 @@ function About() {
 
 function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', company: '', serviceType: '', message: '' });
+  const [selectedCountry, setSelectedCountry] = useState('+961');
+  const [countrySearch, setCountrySearch] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  
+  const countries = [
+    { code: '+1', name: 'Bahamas' },
+    { code: '+1', name: 'Barbados' },
+    { code: '+1', name: 'Canada' },
+    { code: '+1', name: 'Jamaica' },
+    { code: '+1', name: 'Puerto Rico' },
+    { code: '+1', name: 'United States' },
+    { code: '+20', name: 'Egypt' },
+    { code: '+27', name: 'South Africa' },
+    { code: '+30', name: 'Greece' },
+    { code: '+31', name: 'Netherlands' },
+    { code: '+32', name: 'Belgium' },
+    { code: '+33', name: 'Belgium' },
+    { code: '+33', name: 'France' },
+    { code: '+33', name: 'Switzerland' },
+    { code: '+34', name: 'Spain' },
+    { code: '+36', name: 'Hungary' },
+    { code: '+39', name: 'Italy' },
+    { code: '+40', name: 'Romania' },
+    { code: '+41', name: 'Switzerland' },
+    { code: '+43', name: 'Austria' },
+    { code: '+44', name: 'Ireland' },
+    { code: '+44', name: 'United Kingdom' },
+    { code: '+45', name: 'Denmark' },
+    { code: '+46', name: 'Sweden' },
+    { code: '+47', name: 'Norway' },
+    { code: '+49', name: 'Austria' },
+    { code: '+49', name: 'Germany' },
+    { code: '+51', name: 'Peru' },
+    { code: '+52', name: 'Mexico' },
+    { code: '+53', name: 'Cuba' },
+    { code: '+54', name: 'Argentina' },
+    { code: '+55', name: 'Brazil' },
+    { code: '+56', name: 'Chile' },
+    { code: '+57', name: 'Colombia' },
+    { code: '+58', name: 'Venezuela' },
+    { code: '+60', name: 'Malaysia' },
+    { code: '+61', name: 'Australia' },
+    { code: '+62', name: 'Indonesia' },
+    { code: '+63', name: 'Philippines' },
+    { code: '+64', name: 'New Zealand' },
+    { code: '+65', name: 'Singapore' },
+    { code: '+66', name: 'Thailand' },
+    { code: '+7', name: 'Kazakhstan' },
+    { code: '+7', name: 'Russia' },
+    { code: '+81', name: 'Japan' },
+    { code: '+82', name: 'South Korea' },
+    { code: '+84', name: 'Vietnam' },
+    { code: '+86', name: 'China' },
+    { code: '+90', name: 'Cyprus' },
+    { code: '+90', name: 'Turkey' },
+    { code: '+91', name: 'India' },
+    { code: '+92', name: 'Pakistan' },
+    { code: '+93', name: 'Afghanistan' },
+    { code: '+94', name: 'Sri Lanka' },
+    { code: '+95', name: 'Myanmar' },
+    { code: '+960', name: 'Maldives' },
+    { code: '+961', name: 'Lebanon' },
+    { code: '+962', name: 'Jordan' },
+    { code: '+963', name: 'Syria' },
+    { code: '+964', name: 'Iraq' },
+    { code: '+965', name: 'Kuwait' },
+    { code: '+966', name: 'Saudi Arabia' },
+    { code: '+968', name: 'Oman' },
+    { code: '+971', name: 'United Arab Emirates' },
+    { code: '+973', name: 'Bahrain' },
+    { code: '+974', name: 'Qatar' },
+    { code: '+975', name: 'Bhutan' },
+    { code: '+976', name: 'Mongolia' },
+    { code: '+977', name: 'Nepal' },
+    { code: '+992', name: 'Tajikistan' },
+    { code: '+993', name: 'Turkmenistan' },
+    { code: '+994', name: 'Azerbaijan' },
+    { code: '+995', name: 'Georgia' },
+    { code: '+996', name: 'Kyrgyzstan' },
+    { code: '+998', name: 'Uzbekistan' },
+    { code: '+212', name: 'Morocco' },
+    { code: '+213', name: 'Algeria' },
+    { code: '+216', name: 'Tunisia' },
+    { code: '+218', name: 'Libya' },
+    { code: '+220', name: 'Gambia' },
+    { code: '+221', name: 'Senegal' },
+    { code: '+222', name: 'Mauritania' },
+    { code: '+223', name: 'Mali' },
+    { code: '+224', name: 'Guinea' },
+    { code: '+225', name: 'Ivory Coast' },
+    { code: '+226', name: 'Burkina Faso' },
+    { code: '+227', name: 'Niger' },
+    { code: '+228', name: 'Togo' },
+    { code: '+229', name: 'Benin' },
+    { code: '+230', name: 'Mauritius' },
+    { code: '+231', name: 'Liberia' },
+    { code: '+232', name: 'Sierra Leone' },
+    { code: '+233', name: 'Ghana' },
+    { code: '+234', name: 'Nigeria' },
+    { code: '+235', name: 'Chad' },
+    { code: '+236', name: 'Central African Republic' },
+    { code: '+237', name: 'Cameroon' },
+    { code: '+238', name: 'Cape Verde' },
+    { code: '+239', name: 'Sao Tome and Principe' },
+    { code: '+240', name: 'Equatorial Guinea' },
+    { code: '+241', name: 'Gabon' },
+    { code: '+242', name: 'Republic of the Congo' },
+    { code: '+243', name: 'Democratic Republic of the Congo' },
+    { code: '+244', name: 'Angola' },
+    { code: '+245', name: 'Guinea-Bissau' },
+    { code: '+248', name: 'Seychelles' },
+    { code: '+249', name: 'Sudan' },
+    { code: '+250', name: 'Rwanda' },
+    { code: '+251', name: 'Ethiopia' },
+    { code: '+252', name: 'Somalia' },
+    { code: '+253', name: 'Djibouti' },
+    { code: '+254', name: 'Kenya' },
+    { code: '+255', name: 'Tanzania' },
+    { code: '+256', name: 'Uganda' },
+    { code: '+257', name: 'Burundi' },
+    { code: '+258', name: 'Mozambique' },
+    { code: '+260', name: 'Zambia' },
+    { code: '+261', name: 'Madagascar' },
+    { code: '+263', name: 'Zimbabwe' },
+    { code: '+264', name: 'Namibia' },
+    { code: '+265', name: 'Malawi' },
+    { code: '+266', name: 'Lesotho' },
+    { code: '+267', name: 'Botswana' },
+    { code: '+268', name: 'Eswatini' },
+    { code: '+269', name: 'Comoros' },
+    { code: '+290', name: 'Saint Helena' },
+    { code: '+291', name: 'Eritrea' },
+    { code: '+297', name: 'Aruba' },
+    { code: '+298', name: 'Faroe Islands' },
+    { code: '+299', name: 'Greenland' },
+    { code: '+350', name: 'Gibraltar' },
+    { code: '+351', name: 'Portugal' },
+    { code: '+352', name: 'Luxembourg' },
+    { code: '+353', name: 'Ireland' },
+    { code: '+354', name: 'Iceland' },
+    { code: '+355', name: 'Albania' },
+    { code: '+356', name: 'Malta' },
+    { code: '+357', name: 'Cyprus' },
+    { code: '+358', name: 'Finland' },
+    { code: '+359', name: 'Bulgaria' },
+    { code: '+370', name: 'Lithuania' },
+    { code: '+371', name: 'Latvia' },
+    { code: '+372', name: 'Estonia' },
+    { code: '+373', name: 'Moldova' },
+    { code: '+374', name: 'Armenia' },
+    { code: '+375', name: 'Belarus' },
+    { code: '+376', name: 'Andorra' },
+    { code: '+377', name: 'Monaco' },
+    { code: '+378', name: 'San Marino' },
+    { code: '+379', name: 'Vatican City' },
+    { code: '+380', name: 'Ukraine' },
+    { code: '+381', name: 'Serbia' },
+    { code: '+382', name: 'Montenegro' },
+    { code: '+383', name: 'Kosovo' },
+    { code: '+385', name: 'Croatia' },
+    { code: '+386', name: 'Slovenia' },
+    { code: '+387', name: 'Bosnia and Herzegovina' },
+    { code: '+389', name: 'North Macedonia' },
+    { code: '+420', name: 'Czech Republic' },
+    { code: '+421', name: 'Slovakia' },
+    { code: '+423', name: 'Liechtenstein' },
+    { code: '+500', name: 'Falkland Islands' },
+    { code: '+501', name: 'Belize' },
+    { code: '+502', name: 'Guatemala' },
+    { code: '+503', name: 'El Salvador' },
+    { code: '+504', name: 'Honduras' },
+    { code: '+505', name: 'Nicaragua' },
+    { code: '+506', name: 'Costa Rica' },
+    { code: '+507', name: 'Panama' },
+    { code: '+509', name: 'Haiti' },
+    { code: '+670', name: 'Timor-Leste' },
+    { code: '+673', name: 'Brunei' },
+    { code: '+674', name: 'Nauru' },
+    { code: '+675', name: 'Papua New Guinea' },
+    { code: '+676', name: 'Tonga' },
+    { code: '+677', name: 'Solomon Islands' },
+    { code: '+678', name: 'Vanuatu' },
+    { code: '+679', name: 'Fiji' },
+    { code: '+680', name: 'Palau' },
+    { code: '+685', name: 'Samoa' },
+    { code: '+686', name: 'Kiribati' },
+    { code: '+687', name: 'New Caledonia' },
+    { code: '+688', name: 'Tuvalu' },
+    { code: '+689', name: 'French Polynesia' },
+    { code: '+691', name: 'Micronesia' },
+    { code: '+692', name: 'Marshall Islands' },
+    { code: '+855', name: 'Cambodia' },
+    { code: '+856', name: 'Laos' },
+    { code: '+880', name: 'Bangladesh' },
+  ].sort((a, b) => a.name.localeCompare(b.name));
+
+  const filteredCountries = countries.filter(country => 
+    country.name.toLowerCase().includes(countrySearch.toLowerCase()) ||
+    country.code.includes(countrySearch)
+  );
+  
+  // Always include the currently selected country in the list
+  const displayCountries = filteredCountries.some(c => c.code === selectedCountry) 
+    ? filteredCountries 
+    : [...filteredCountries, countries.find(c => c.code === selectedCountry)].filter(Boolean);
+
+  const handleCountryChange = (e) => {
+    const countryCode = e.target.value;
+    setSelectedCountry(countryCode);
+    const currentPhone = formData.phone.replace(/^\+\d{1,3}/, '').trim();
+    setFormData({ ...formData, phone: countryCode + ' ' + currentPhone });
+  };
+
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -244,7 +456,7 @@ function Contact() {
         <div style={styles.contactGrid}>
           <motion.div style={styles.contactInfo} initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
             <h3 style={styles.contactInfoTitle}>Get In Touch</h3>
-            {[{ icon: <Mail size={20} color="#2563eb" />, text: 'contact@bobtis.com' }, { icon: <Phone size={20} color="#2563eb" />, text: '+1 (555) 123-4567' }, { icon: <MapPin size={20} color="#2563eb" />, text: '123 Tech Street, Silicon Valley, CA' }].map((item, i) => (
+            {[{ icon: <Mail size={20} color="#2563eb" />, text: 'contact@bobtis.com' }, { icon: <Phone size={20} color="#2563eb" />, text: '+96176827572' }, { icon: <MapPin size={20} color="#2563eb" />, text: 'Lebanon, Dohat Aramoun' }].map((item, i) => (
               <div key={i} style={styles.contactInfoItem}>{item.icon}<span>{item.text}</span></div>
             ))}
             <div style={{ marginTop: '2rem', padding: '1.5rem', background: '#f1f5f9', borderRadius: '12px' }}>
@@ -265,9 +477,54 @@ function Contact() {
                   <div style={styles.formGroup}><label style={styles.formLabel}>Email *</label><input type="email" name="email" value={formData.email} onChange={handleChange} style={styles.formInput} required placeholder="john@company.com" /></div>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                  <div style={styles.formGroup}><label style={styles.formLabel}>Phone</label><input type="tel" name="phone" value={formData.phone} onChange={handleChange} style={styles.formInput} placeholder="+1 (555) 000-0000" /></div>
-                  <div style={styles.formGroup}><label style={styles.formLabel}>Company</label><input type="text" name="company" value={formData.company} onChange={handleChange} style={styles.formInput} placeholder="Your Company" /></div>
+                  <div style={styles.formGroup}>
+                    <label style={styles.formLabel}>Country Code</label>
+                    <div style={{ position: 'relative' }}>
+                      <input 
+                        type="text" 
+                        value={countrySearch} 
+                        onChange={(e) => setCountrySearch(e.target.value)} 
+                        style={{...styles.formInput, paddingRight: '2.5rem'}} 
+                        placeholder="Search country or code..."
+                      />
+                      {countrySearch && (
+                        <button 
+                          type="button"
+                          onClick={() => setCountrySearch('')}
+                          style={{
+                            position: 'absolute',
+                            right: '10px',
+                            top: '50%',
+                            transform: 'translateY(-50%)',
+                            background: 'none',
+                            border: 'none',
+                            cursor: 'pointer',
+                            color: '#9ca3af',
+                            fontSize: '1.25rem',
+                            lineHeight: 1,
+                          }}
+                        >
+                          ×
+                        </button>
+                      )}
+                    </div>
+                    <select 
+                      value={selectedCountry} 
+                      onChange={handleCountryChange} 
+                      style={{...styles.formSelect, marginTop: '0.5rem', maxHeight: '200px'}}
+                      size="5"
+                    >
+                      {displayCountries.map((country) => (
+                        <option key={`${country.code}-${country.name}`} value={country.code}>{country.code} - {country.name}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div style={styles.formGroup}>
+                    <label style={styles.formLabel}>Phone</label>
+                    <input type="tel" name="phone" value={formData.phone} onChange={handleChange} style={styles.formInput} placeholder="+961 XX XXX XXX" />
+                  </div>
                 </div>
+                <div style={styles.formGroup}><label style={styles.formLabel}>Company</label><input type="text" name="company" value={formData.company} onChange={handleChange} style={styles.formInput} placeholder="Your Company" /></div>
                 <div style={styles.formGroup}><label style={styles.formLabel}>Service Interested In *</label><select name="serviceType" value={formData.serviceType} onChange={handleChange} style={styles.formSelect} required><option value="">Select a service</option>{serviceOptions.map(o => <option key={o} value={o}>{o}</option>)}</select></div>
                 <div style={styles.formGroup}><label style={styles.formLabel}>Message *</label><textarea name="message" value={formData.message} onChange={handleChange} style={styles.formTextarea} required placeholder="Tell us about your project..." /></div>
                 <button type="submit" style={{...styles.submitBtn, opacity: loading ? 0.7 : 1, cursor: loading ? 'not-allowed' : 'pointer'}} disabled={loading}>{loading ? 'Sending...' : <>Send Message <Send size={18} /></>}</button>
